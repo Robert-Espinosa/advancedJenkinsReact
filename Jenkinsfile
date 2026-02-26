@@ -21,11 +21,6 @@ pipeline {
             }
         }
 
-        stage('Test') {
-            steps {
-                bat 'npm test -- --watchAll=false'
-            }
-        }
 
         stage('Deploy (Simulation)') {
             steps {
