@@ -20,14 +20,28 @@ pipeline {
                 bat 'npm run build'
             }
         }
+
+        stage('Test') {
+            steps {
+                bat 'npm test -- --watchAll=false'
+            }
+        }
+
+        stage('Deploy (Simulation)') {
+            steps {
+                bat 'echo Deploying build to staging environment...'
+                bat 'mkdir staging'
+                bat 'xcopy build staging /E /I /Y'
+            }
+        }
     }
 
     post {
         success {
-            echo 'Build completed successfully!'
+            echo 'Pipeline completed successfully!'
         }
         failure {
-            echo 'Build failed. Check console output.'
+            echo 'Pipeline failed. Please review logs.'
         }
     }
 }
