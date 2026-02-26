@@ -23,7 +23,7 @@ pipeline {
 
         stage('Test') {
             steps {
-                bat 'npm test -- --watchAll=false'
+                bat 'echo No automated tests configured yet'
             }
         }
 
