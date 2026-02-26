@@ -1,6 +1,10 @@
 pipeline {
     agent any
 
+    environment {
+        NODE_ENV = 'production'
+    }
+
     stages {
 
         stage('Checkout') {
@@ -21,12 +25,18 @@ pipeline {
             }
         }
 
+        stage('Test') {
+            steps {
+                bat 'npm test -- --watchAll=false'
+            }
+        }
 
         stage('Deploy (Simulation)') {
             steps {
                 bat 'echo Deploying build to staging environment...'
+                bat 'if exist staging rmdir /s /q staging'
                 bat 'mkdir staging'
-                bat 'xcopy build staging /E /I /Y'
+                bat 'xcopy dist staging /E /I /Y'
             }
         }
     }
